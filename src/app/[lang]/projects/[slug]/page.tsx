@@ -11,6 +11,7 @@ import { StatusBadge } from "@/components/projects/StatusBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import { getContent } from "@/data/content";
 import { projects } from "@/data/projects";
+import { ProjectStructuredData } from "@/components/StructuredData";
 import { isLocale, locales } from "@/i18n/config";
 
 export function generateStaticParams() {
@@ -30,14 +31,24 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[
   if (!data) return {};
   const { lang, project } = data;
   const cover = project.images[0];
+  const title = `${project.name}: ${project.subtitle}`;
+  const path = (l: string) => `/${l}/projects/${project.slug}`;
   return {
-    title: `${project.name}: ${project.subtitle}`,
+    title,
     description: project.summary,
+    keywords: [project.name, project.subtitle, ...project.technologies],
     alternates: {
-      canonical: `/${lang}/projects/${project.slug}`,
-      languages: { en: `/en/projects/${project.slug}`, fr: `/fr/projects/${project.slug}` },
+      canonical: path(lang),
+      languages: { en: path("en"), fr: path("fr"), "x-default": path("en") },
     },
-    openGraph: cover ? { images: [{ url: cover.src, width: cover.width, height: cover.height, alt: cover.alt }] } : undefined,
+    openGraph: {
+      type: "article",
+      title,
+      description: project.summary,
+      url: path(lang),
+      images: cover ? [{ url: cover.src, width: cover.width, height: cover.height, alt: cover.alt }] : undefined,
+    },
+    twitter: { card: "summary_large_image", title, description: project.summary },
   };
 }
 
@@ -49,6 +60,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
   return (
     <article className="mx-auto max-w-[1800px] px-5 pb-20 pt-28 sm:px-8 sm:pt-32 lg:px-12 xl:px-16">
+      <ProjectStructuredData content={content} slug={project.slug} />
       <Link
         href={`/${lang}/projects`}
         className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-accent"

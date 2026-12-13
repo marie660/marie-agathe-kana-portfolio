@@ -3,9 +3,12 @@ import { notFound } from "next/navigation";
 import { Inter, Playfair_Display } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { UiProvider } from "@/components/UiProvider";
 import { getContent } from "@/data/content";
 import { isLocale, locales } from "@/i18n/config";
+import { keywords, ogImage, pages as seoPages } from "@/lib/seo";
+import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
 // Playfair Display: elegant serif titles. Inter: very legible text, labels and badges.
@@ -25,24 +28,44 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { profile, ui } = getContent(lang);
-  const title = `${profile.name} | ${ui.meta.role}`;
-  const description = `${profile.name}: ${profile.tagline} ${ui.meta.basedIn} ${profile.location}.`;
+  const { profile } = getContent(lang);
+  const home = seoPages[lang][""];
   return {
-    metadataBase: new URL(profile.siteUrl),
-    title: { default: title, template: `%s | ${profile.name}` },
-    description,
-    authors: [{ name: profile.name }],
-    keywords: ["Full-Stack Developer", "Software Engineer", "React", "Angular", "React Native", "Next.js", "Node.js", "Spring Boot", "Cameroon"],
-    alternates: { canonical: `/${lang}`, languages: { en: "/en", fr: "/fr" } },
+    metadataBase: new URL(siteUrl),
+    title: { default: home.title, template: `%s | ${profile.name}` },
+    description: home.description,
+    applicationName: profile.name,
+    authors: [{ name: profile.name, url: siteUrl }],
+    creator: profile.name,
+    publisher: profile.name,
+    keywords: keywords[lang],
+    category: "technology",
+    alternates: {
+      canonical: `/${lang}`,
+      languages: { en: "/en", fr: "/fr", "x-default": "/en" },
+    },
     openGraph: {
       type: "profile",
+      siteName: profile.name,
       locale: lang === "fr" ? "fr_FR" : "en_US",
-      title,
-      description,
-      images: [{ url: profile.photo.src, width: profile.photo.width, height: profile.photo.height, alt: profile.photo.alt }],
+      alternateLocale: lang === "fr" ? "en_US" : "fr_FR",
+      url: `/${lang}`,
+      title: home.title,
+      description: home.description,
+      firstName: "Marie-Agathe",
+      lastName: "Kana Tsolefack",
+      gender: "female",
+      images: [ogImage(lang)],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title: home.title, description: home.description, images: [ogImage(lang).url] },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    },
+    formatDetection: { telephone: false },
+    // Optional: paste the code Google Search Console gives you into the GOOGLE_SITE_VERIFICATION variable on Vercel.
+    verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   };
 }
 
@@ -71,6 +94,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       </head>
       <body className="flex min-h-screen flex-col overflow-x-hidden">
         <UiProvider locale={lang} ui={content.ui}>
+          <ScrollToTop />
           <Navbar
             locale={lang}
             navigation={content.navigation}

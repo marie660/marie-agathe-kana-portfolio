@@ -1,4 +1,5 @@
 import type { Profile } from "@/types";
+import { siteUrl } from "@/lib/site";
 
 /**
  * Personal information used across the site (hero, about, contact, metadata).
@@ -39,6 +40,6 @@ export const profile: Profile = {
     height: 1012,
   },
   resumePath: "/documents/resume.pdf",
-  // TODO: replace with your Vercel URL (or custom domain) once deployed.
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.vercel.app",
+  // Set automatically on Vercel; see src/lib/site.ts.
+  siteUrl,
 };
