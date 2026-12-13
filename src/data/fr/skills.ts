@@ -32,6 +32,7 @@ const categories: Record<string, { title: string; description: string }> = {
 };
 
 const names: Record<string, string> = {
+  "Redis (BullMQ job queues)": "Redis (files de tâches BullMQ)",
   "REST API design & integration": "Conception et intégration d'API REST",
   "JWT authentication": "Authentification JWT",
   "Two-factor authentication (2FA)": "Authentification à deux facteurs (2FA)",

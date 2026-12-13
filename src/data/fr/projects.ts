@@ -182,7 +182,7 @@ const text: Record<string, ProjectText> = {
       ],
     },
     technologiesNote:
-      "Application mobile en React Native, console web en Angular, API en Node.js / Express.",
+      "Application mobile en React Native, console web en Angular, API en Node.js / Express avec une base de données MySQL.",
     links: ["Ouvrir la console web", "Disponible sur Google Play"],
     imagesNote: "Captures de la console web et de l'application Android. Les informations personnelles sont floutées.",
     images: [
@@ -347,14 +347,14 @@ const text: Record<string, ProjectText> = {
   immo: {
     subtitle: "Plateforme de gestion locative",
     category: "Gestion immobilière · SaaS · Développement full-stack",
-    statusNote: "Interface réalisée · backend en développement",
+    statusNote: "Frontend et backend en développement",
     teamContext: "Projet personnel, conçu en parallèle de GamaEdu",
     summary:
       "Immo est une application de gestion locative qui aide les propriétaires à gérer leurs biens, leurs locataires, leurs contrats, la facturation et l'ensemble de leurs opérations locatives depuis une plateforme centralisée.",
     problem:
       "Gérer des biens en location à la main, c'est calculer chaque mois les consommations d'eau et d'électricité, préparer les factures et les reçus un par un, relancer les locataires à chaque échéance et garder contrats, relevés de compteurs et justificatifs de dépenses en ordre. Immo offre une source d'information unique et fiable qui automatise les calculs de facturation, les documents et le suivi des paiements, tout en conservant l'historique traçable de chaque opération financière.",
     featuresNote:
-      "Immo est en développement. Les éléments « Interface réalisée » sont visibles dans la version actuelle (données de démonstration stockées dans le navigateur). Les éléments « En développement » sont issus du cahier des charges v1.0 (fonctionnel et technique) et sont en cours d'implémentation. Les éléments « Prévu » viendront après la première version.",
+      "Immo est en développement. Les éléments « Interface réalisée » sont visibles dans la version actuelle. Les éléments « En développement » sont issus du cahier des charges v1.0 (fonctionnel et technique) et sont en cours d'implémentation, dans le backend NestJS et dans l'interface. Les éléments « Prévu » viendront après la première version.",
     featureGroups: [
       {
         title: "Interface actuelle",
@@ -436,7 +436,8 @@ const text: Record<string, ProjectText> = {
         "Modélisation des biens, logements, locataires, contrats, relevés, factures, paiements, reçus et dépenses.",
       ],
     },
-    technologiesNote: "Version actuelle : Next.js / React. Stack backend prévue dans le cahier des charges.",
+    technologiesNote:
+      "Frontend en Next.js / React avec TypeScript ; API backend en NestJS avec PostgreSQL (Prisma), files de tâches Redis + BullMQ, conteneurisé avec Docker.",
     imagesNote: "Captures de la version actuelle, avec des données de démonstration.",
     images: [
       {
@@ -536,7 +537,7 @@ const text: Record<string, ProjectText> = {
         "Développement de la plateforme et mise en service quotidienne au centre.",
       ],
     },
-    technologiesNote: "Stack frontend confirmée à partir de l'application en ligne.",
+    technologiesNote: "Frontend React.js avec une base de données PostgreSQL.",
     links: ["Voir la plateforme", "GamaEdu sur LinkedIn", "GamaEdu sur Facebook"],
     imagesNote: "Captures de la plateforme en ligne. Les noms des élèves et des tuteurs sont floutés.",
     images: [

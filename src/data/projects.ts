@@ -94,7 +94,7 @@ export const projects: Project[] = [
         "Worked collaboratively within the development team.",
       ],
     },
-    technologies: ["React.js", "Spring Boot", "REST APIs"],
+    technologies: ["React.js", "Spring Boot", "PostgreSQL", "REST APIs"],
     technologiesNote: "Technologies listed are the ones I worked with on the project.",
     links: [{ label: "Official website", href: "https://medi360-hms.com/fr/quote", kind: "website" }],
     imagesNote: "Official Medi360 promotional material.",
@@ -207,9 +207,8 @@ export const projects: Project[] = [
         "Published the Android app on Google Play.",
       ],
     },
-    // TODO(confirm): stack.
-    technologies: ["React Native", "Angular", "Node.js", "Express.js", "RAG"],
-    technologiesNote: "Mobile app with React Native, web console with Angular, API with Node.js / Express.",
+    technologies: ["React Native", "Angular", "Node.js", "Express.js", "MySQL", "RAG"],
+    technologiesNote: "Mobile app with React Native, web console with Angular, API with Node.js / Express and a MySQL database.",
     links: [
       { label: "Open web console", href: "https://emakotech.cloud/", kind: "live" },
       {
@@ -454,14 +453,14 @@ export const projects: Project[] = [
     subtitle: "Property Management Platform",
     category: "Property Management · SaaS · Full-Stack Development",
     status: "Under development",
-    statusNote: "Interface built · backend in development",
+    statusNote: "Frontend and backend in development",
     teamContext: "Personal project, designed alongside GamaEdu",
     summary:
       "Immo is a property management application designed to help landlords manage their rental properties, tenants, contracts, billing, and rental operations from a centralized digital platform.",
     problem:
       "Managing rental properties by hand means calculating water and electricity consumption every month, preparing bills and receipts one by one, chasing renters about due dates, and keeping contracts, meter readings and expense proofs organized. Immo provides one reliable source of information that automates billing calculations, documents and payment follow-up, while keeping a traceable history of every financial record.",
     featuresNote:
-      "Immo is under development. \"Interface built\" areas are visible in the current build (demo data stored in the browser). \"In development\" areas come from the v1.0 requirements specification (functional and technical) and are being implemented. \"Planned\" areas are scheduled after the first release.",
+      "Immo is under development. \"Interface built\" areas are visible in the current build. \"In development\" areas come from the v1.0 requirements specification (functional and technical) and are being implemented across the NestJS backend and the interface. \"Planned\" areas are scheduled after the first release.",
     featureGroups: [
       {
         title: "Current interface",
@@ -550,9 +549,9 @@ export const projects: Project[] = [
         "Modelled properties, units, renters, contracts, meter readings, bills, payments, receipts and expenses.",
       ],
     },
-    technologies: ["Next.js", "React"],
-    plannedTechnologies: ["TypeScript", "NestJS", "PostgreSQL", "Prisma", "Redis + BullMQ", "Docker"],
-    technologiesNote: "Current build: Next.js / React. Backend stack planned in the requirements specification.",
+    technologies: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Redis + BullMQ", "Docker"],
+    technologiesNote:
+      "Frontend in Next.js / React with TypeScript; backend API in NestJS with PostgreSQL (Prisma), Redis + BullMQ job queues, containerized with Docker.",
     links: [],
     imagesNote: "Screenshots from the current build, using demo data.",
     images: [
@@ -677,8 +676,8 @@ export const projects: Project[] = [
         "Developed the platform and put it into daily use at the center.",
       ],
     },
-    technologies: ["React", "Recharts"],
-    technologiesNote: "Frontend stack confirmed from the live application.",
+    technologies: ["React.js", "PostgreSQL", "Recharts"],
+    technologiesNote: "React.js frontend with a PostgreSQL database.",
     links: [
       { label: "Visit platform", href: "https://gamaedu.medi360-hms.com/", kind: "live" },
       { label: "GamaEdu on LinkedIn", href: "https://www.linkedin.com/company/gamaedu-tutoring-center/", kind: "website" },
