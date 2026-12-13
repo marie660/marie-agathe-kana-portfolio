@@ -37,7 +37,7 @@ export const activities: Activities = {
     {
       organization: "Open Dreams Community (Aviva Day) · AEFS",
       description: "Soutien aux enfants défavorisés et à l'éducation des jeunes.",
-      period: "En cours",
+      period: "Bénévolat ponctuel",
     },
     {
       organization: "Cameroon International Tech Summit (CITS)",
@@ -46,7 +46,7 @@ export const activities: Activities = {
     },
   ],
   languages: [
-    { name: "Français", level: "Langue maternelle" },
-    { name: "Anglais", level: "Courant" },
+    { name: "Anglais", level: "Bilingue" },
+    { name: "Français", level: "Bilingue" },
   ],
 };
