@@ -41,7 +41,7 @@ export const experience: ExperienceItem[] = [
     role: "Software Developer Intern",
     organization: "Camsoft",
     type: "Internship",
-    period: "Mar 2025",
+    period: "Feb 2025 – Jun 2025",
     location: "Yaoundé",
     summary: "Designed a full-stack application to digitize operational tracking.",
     highlights: [

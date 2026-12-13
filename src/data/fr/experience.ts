@@ -26,7 +26,7 @@ const text: Record<string, ExperienceText> = {
   camsoft: {
     role: "Stagiaire développeuse logiciel",
     type: "Stage",
-    period: "Mars 2025",
+    period: "Févr. 2025 – Juin 2025",
     location: "Yaoundé",
     summary: "Conception d'une application full-stack pour digitaliser le suivi des opérations.",
     highlights: [
