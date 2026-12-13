@@ -46,7 +46,7 @@ export const activities: Activities = {
     },
   ],
   languages: [
-    { name: "English", level: "Bilingual" },
-    { name: "French", level: "Bilingual" },
+    { name: "English", rating: 4 },
+    { name: "French", rating: 4 },
   ],
 };

@@ -106,7 +106,8 @@ export interface Volunteering {
 export interface Activities {
   fellowships: Fellowship[];
   volunteering: Volunteering[];
-  languages: { name: string; level: string }[];
+  /** `rating`: self-assessed level out of 5, shown as stars. */
+  languages: { name: string; rating: number }[];
 }
 
 export interface TrainingPlatform {

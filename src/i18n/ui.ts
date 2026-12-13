@@ -138,6 +138,7 @@ const en = {
     titleAccent: "community",
     description: "Beyond code: entrepreneurship, mentoring and volunteering.",
     languages: "Languages",
+    rating: "{n} out of 5",
     volunteering: "Volunteering & community",
   },
   contact: {
@@ -320,6 +321,7 @@ const fr: UiStrings = {
     titleAccent: "engagement",
     description: "Au-delà du code : entrepreneuriat, mentorat et bénévolat.",
     languages: "Langues",
+    rating: "{n} sur 5",
     volunteering: "Bénévolat et engagement associatif",
   },
   contact: {

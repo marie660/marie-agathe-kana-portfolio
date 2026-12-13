@@ -1,4 +1,4 @@
-import { Award, HeartHandshake, Languages } from "lucide-react";
+import { Award, HeartHandshake, Languages, Star } from "lucide-react";
 import type { Content } from "@/data/content";
 import { Section } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
@@ -52,7 +52,16 @@ export function Leadership({ content }: { content: Content }) {
               {activities.languages.map((language) => (
                 <li key={language.name} className="rounded-xl border border-line bg-ink-900/60 p-4">
                   <p className="font-display text-base font-bold text-fg">{language.name}</p>
-                  <p className="mt-0.5 text-[13px] text-muted">{language.level}</p>
+                  <p className="mt-1.5 flex items-center gap-0.5" role="img" aria-label={ui.leadership.rating.replace("{n}", String(language.rating))}>
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <Star
+                        key={n}
+                        aria-hidden="true"
+                        className={n <= language.rating ? "size-4 fill-accent text-accent" : "size-4 text-line"}
+                      />
+                    ))}
+                    <span className="ml-1.5 text-[13px] text-muted" aria-hidden="true">{language.rating}/5</span>
+                  </p>
                 </li>
               ))}
             </ul>
