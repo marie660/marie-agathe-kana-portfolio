@@ -17,7 +17,7 @@ const categories: Record<string, { title: string; description: string }> = {
     description: "Pipelines automatisés, conteneurs et déploiement sur serveurs Linux.",
   },
   data: {
-    title: "Data science et IA (en apprentissage)",
+    title: "Data science et IA (parcours d'apprentissage actuel, 2026)",
     description: "Future data scientist et ingénieure IA : les langages que j'utilise et ce que j'apprends actuellement.",
   },
   ai: {

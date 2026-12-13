@@ -79,7 +79,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: "data",
-    title: "Data Science & AI (learning path)",
+    title: "Data Science & AI (current learning path, 2026)",
     description: "Aspiring data scientist and AI engineer: the languages I use and what I am learning now.",
     icon: "chart",
     skills: [
