@@ -23,8 +23,9 @@ function validate(fields: Fields, f: UiStrings["contact"]["form"]): Errors {
 
 /**
  * Contact form. Messages are delivered to my inbox through FormSubmit (https://formsubmit.co),
- * a free form-to-email service: no server or API key needed. The visitor's address is set as
- * reply-to, so I can answer directly from Gmail.
+ * a free form-to-email service (activated for kanaagathe7@gmail.com). The visitor's address is
+ * the reply-to, so I can answer directly from Gmail.
+ * Note: on a new web address (e.g. after deploying), FormSubmit may email an activation link once more.
  * If sending fails, the visitor gets ready-made Gmail / email-app links with the same message.
  */
 const ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`;
