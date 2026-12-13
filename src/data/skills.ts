@@ -34,7 +34,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: "Node.js", usedInProjects: true },
       { name: "Express.js", usedInProjects: true },
-      { name: "NestJS", usedInProjects: true },
+      { name: "NestJS" },
       { name: "Java" },
       { name: "Spring Boot", usedInProjects: true },
       { name: "PHP" },
@@ -57,8 +57,8 @@ export const skillCategories: SkillCategory[] = [
       { name: "MySQL", usedInProjects: true },
       { name: "PostgreSQL", usedInProjects: true },
       { name: "MongoDB", usedInProjects: true },
-      { name: "Prisma ORM", usedInProjects: true },
-      { name: "Redis (BullMQ job queues)", usedInProjects: true },
+      { name: "Prisma ORM" },
+      { name: "Redis (BullMQ job queues)" },
       { name: "SQL" },
       { name: "Data modelling (ERD)" },
     ],
@@ -71,7 +71,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: "CI/CD pipelines" },
       { name: "GitLab CI/CD (multi-stage pipelines, job dependencies, manual jobs)" },
-      { name: "Docker", usedInProjects: true },
+      { name: "Docker" },
       { name: "Linux / VPS" },
       { name: "Nginx" },
       { name: "Deployment documentation" },
