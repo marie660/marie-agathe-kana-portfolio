@@ -1,0 +1,234 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { CheckCircle2, Info, Loader2, Send } from "lucide-react";
+import { profile } from "@/data/profile";
+import type { UiStrings } from "@/i18n/ui";
+import { buildMailto, cn, gmailCompose } from "@/lib/utils";
+import { useUi } from "./UiProvider";
+
+type Fields = { name: string; email: string; subject: string; message: string };
+type Errors = Partial<Record<keyof Fields, string>>;
+
+const empty: Fields = { name: "", email: "", subject: "", message: "" };
+
+function validate(fields: Fields, f: UiStrings["contact"]["form"]): Errors {
+  const errors: Errors = {};
+  if (!fields.name.trim()) errors.name = f.errName;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) errors.email = f.errEmail;
+  if (!fields.subject.trim()) errors.subject = f.errSubject;
+  if (fields.message.trim().length < 10) errors.message = f.errMessage;
+  return errors;
+}
+
+/**
+ * Contact form. Messages are delivered to my inbox through FormSubmit (https://formsubmit.co),
+ * a free form-to-email service: no server or API key needed. The visitor's address is set as
+ * reply-to, so I can answer directly from Gmail.
+ * If sending fails, the visitor gets ready-made Gmail / email-app links with the same message.
+ */
+const ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`;
+
+type Status = "idle" | "sending" | "sent" | "failed";
+export function ContactForm() {
+  const { ui } = useUi();
+  const f = ui.contact.form;
+  const [fields, setFields] = useState<Fields>(empty);
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<Status>("idle");
+  const [honey, setHoney] = useState("");
+
+  const update = (key: keyof Fields) => (value: string) => {
+    setFields((f) => ({ ...f, [key]: value }));
+    if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
+  };
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const found = validate(fields, f);
+    setErrors(found);
+    if (Object.keys(found).length > 0) {
+      const first = Object.keys(found)[0];
+      document.getElementById(`contact-${first}`)?.focus();
+      return;
+    }
+    if (honey) return; // spam bot filled the hidden field
+    setStatus("sending");
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: fields.name.trim(),
+          email: fields.email.trim(),
+          _replyto: fields.email.trim(),
+          _subject: `Portfolio: ${fields.subject.trim()}`,
+          subject: fields.subject.trim(),
+          message: fields.message.trim(),
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const result = (await response.json().catch(() => ({}))) as { success?: string | boolean };
+      if (response.ok && String(result.success) === "true") {
+        setStatus("sent");
+        setFields(empty);
+      } else {
+        setStatus("failed");
+      }
+    } catch {
+      setStatus("failed");
+    }
+  };
+
+  const fallbackBody = `${fields.message.trim()}\n\n${fields.name.trim()}\n${fields.email.trim()}`;
+  const gmailHref = gmailCompose(profile.email, fields.subject.trim(), fallbackBody);
+  const mailtoHref = buildMailto(profile.email, fields.subject.trim(), fallbackBody);
+
+  const inputClass = (hasError: boolean) =>
+    cn(
+      "mt-2 w-full rounded-xl border bg-ink-900/70 px-4 py-3 text-[15px] text-fg placeholder:text-subtle transition-colors focus:outline-none",
+      hasError ? "border-red-400/70 focus:border-red-400" : "border-line focus:border-accent/70",
+    );
+
+  return (
+    <form noValidate onSubmit={onSubmit} className="card p-6 sm:p-8" aria-describedby="contact-form-note">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field id="name" label={f.name} error={errors.name}>
+          <input
+            id="contact-name"
+            name="name"
+            autoComplete="name"
+            value={fields.name}
+            onChange={(e) => update("name")(e.target.value)}
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? "contact-name-error" : undefined}
+            className={inputClass(!!errors.name)}
+            placeholder={f.namePlaceholder}
+          />
+        </Field>
+        <Field id="email" label={f.email} error={errors.email}>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={fields.email}
+            onChange={(e) => update("email")(e.target.value)}
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "contact-email-error" : undefined}
+            className={inputClass(!!errors.email)}
+            placeholder={f.emailPlaceholder}
+          />
+        </Field>
+      </div>
+      <div className="mt-5">
+        <Field id="subject" label={f.subject} error={errors.subject}>
+          <input
+            id="contact-subject"
+            name="subject"
+            value={fields.subject}
+            onChange={(e) => update("subject")(e.target.value)}
+            aria-invalid={!!errors.subject}
+            aria-describedby={errors.subject ? "contact-subject-error" : undefined}
+            className={inputClass(!!errors.subject)}
+            placeholder={f.subjectPlaceholder}
+          />
+        </Field>
+      </div>
+      <div className="mt-5">
+        <Field id="message" label={f.message} error={errors.message}>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows={5}
+            value={fields.message}
+            onChange={(e) => update("message")(e.target.value)}
+            aria-invalid={!!errors.message}
+            aria-describedby={errors.message ? "contact-message-error" : undefined}
+            className={cn(inputClass(!!errors.message), "resize-y")}
+            placeholder={f.messagePlaceholder}
+          />
+        </Field>
+      </div>
+
+      {/* Hidden from people; bots that fill it are ignored. */}
+      <input
+        type="text"
+        name="_honey"
+        value={honey}
+        onChange={(e) => setHoney(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
+
+      <p id="contact-form-note" className="mt-5 flex gap-2 text-[13px] leading-relaxed text-subtle">
+        <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        {f.note}
+      </p>
+
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full btn-shiny px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+      >
+        {status === "sending" ? (
+          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+        ) : (
+          <Send className="size-4" aria-hidden="true" />
+        )}
+        {status === "sending" ? f.sending : f.submit}
+      </button>
+
+      <div aria-live="polite">
+        {status === "sent" ? (
+          <p className="mt-5 flex gap-2 rounded-xl border border-emerald-600/30 bg-emerald-600/[0.08] p-4 text-sm font-medium leading-relaxed text-emerald-800 dark:text-emerald-300">
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            {f.sent}
+          </p>
+        ) : null}
+        {status === "failed" ? (
+          <p className="mt-5 rounded-xl border border-red-600/30 bg-red-600/[0.06] p-4 text-sm leading-relaxed text-red-800 dark:text-red-300">
+            {f.failed} {f.fallback}{" "}
+            <a href={gmailHref} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">
+              {f.gmail}
+            </a>{" "}
+            {f.or}{" "}
+            <a href={mailtoHref} className="font-semibold underline underline-offset-2">
+              {f.mailApp}
+            </a>
+            .
+          </p>
+        ) : null}
+      </div>
+    </form>
+  );
+}
+
+function Field({
+  id,
+  label,
+  error,
+  children,
+}: {
+  id: string;
+  label: string;
+  error?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label htmlFor={`contact-${id}`} className="text-sm font-medium text-fg">
+        {label}
+      </label>
+      {children}
+      {error ? (
+        <p id={`contact-${id}-error`} className="mt-1.5 text-[13px] text-red-700 dark:text-red-300">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}

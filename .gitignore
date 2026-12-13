@@ -1,0 +1,76 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Raw source images kept at the project root (originals, NOT for publishing:
+# some contain unblurred names of students/tutors). Web-ready copies live in /public/images.
+/*.png
+/*.PNG
+/*.jpg
+/*.jpeg
+/*.JPG
+/*.JPEG
+
+# local screenshots / scratch
+/screenshots-local/
+
+# Raw ImmuHub screenshots (web-ready copies are in /public/images/projects/immuhub)
+/ImmuHub-Screenshots/
+
+# Source CV files (contain phone number and date of birth). Publish only public/documents/resume.pdf
+/CV/
+
+# Private working documents (e.g. Immo specification)
+/*.docx
+
+# Raw hiSchool assets (processed copies live in public/images/projects/hischool)
+/hiSchool/
+
+# Original logo (processed copies live in public/brand)
+/logoportfolio.png
+
+# Private maintenance notes (to-do list, redaction notes), kept locally only
+/MAINTAINING.local.md
+
+# AI coding-assistant instruction files (local tooling, not part of the project)
+/AGENTS.md
+/CLAUDE.md
+/.claude/

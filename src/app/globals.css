@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the theme chosen with the toggle (html[data-theme="dark"]). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-ink-950: #f4ede3;
+  --color-ink-900: #fbf7f1;
+  --color-ink-800: #fefbf7;
+  --color-ink-700: #f6efe6;
+  --color-ink-600: #ede3d6;
+  --color-line: #ece1d2;
+  --color-line-strong: #d9c6ab;
+
+  --color-accent: #a3412b;
+  --color-accent-soft: #923a26;
+  --color-accent2: #6a2418;
+  --color-accent2-soft: #7c2f1f;
+
+  --color-fg: #2e150f;
+  --color-muted: #4e2e24;
+  --color-subtle: #7a5649;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 9s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -14px, 0);
+    }
+  }
+}
+
+/* Light theme (default): warm cream with red-brown accents. */
+:root {
+  --grid-line: rgb(120 40 25 / 0.04);
+  --card-from: rgb(254 252 248 / 0.96);
+  --card-to: rgb(251 246 239 / 0.96);
+  --card-glow: rgb(130 40 22 / 0.22);
+  color-scheme: light;
+}
+
+/* Dark theme: deep espresso with copper accents. Overrides the @theme colour tokens. */
+:root[data-theme="dark"] {
+  --color-ink-950: #0e0806;
+  --color-ink-900: #140b08;
+  --color-ink-800: #1d110d;
+  --color-ink-700: #271813;
+  --color-ink-600: #33201a;
+  --color-line: #33211a;
+  --color-line-strong: #50332a;
+
+  --color-accent: #e07a58;
+  --color-accent-soft: #eb9273;
+  --color-accent2: #f0b195;
+  --color-accent2-soft: #f6c9b4;
+
+  --color-fg: #f9ede7;
+  --color-muted: #dcc4b9;
+  --color-subtle: #ab8f83;
+
+  --grid-line: rgb(240 180 150 / 0.05);
+  --card-from: rgb(32 19 15 / 0.92);
+  --card-to: rgb(22 13 10 / 0.92);
+  --card-glow: rgb(224 122 88 / 0.25);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-ink-900);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(163 65 43 / 0.25);
+    color: #15100b;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent2);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Faint engineering grid used behind the hero */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-accent-soft) 0%, var(--color-accent2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Shiny brown primary button */
+  .btn-shiny {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fffaf3;
+    background: linear-gradient(135deg, #d4684a 0%, #a3412b 45%, #6e2417 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 -2px 6px rgb(80 45 15 / 0.25),
+      0 12px 28px -12px rgb(130 40 22 / 0.7);
+    text-shadow: 0 1px 1px rgb(80 45 15 / 0.35);
+  }
+  .btn-shiny::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+  }
+  .btn-shiny:hover {
+    filter: brightness(1.06);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset 0 -2px 6px rgb(80 45 15 / 0.25),
+      0 16px 34px -12px rgb(130 40 22 / 0.8);
+  }
+  .btn-shiny:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* Shiny red-brown square framing the profile photo (home page). */
+  .photo-frame {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 0%, rgb(255 190 160 / 0.35), transparent 65%),
+      linear-gradient(140deg, #c25a3d 0%, #a3412b 40%, #6e2417 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 40px 90px -35px rgb(110 36 23 / 0.75);
+  }
+
+  /* Card with a hairline gradient border */
+  .card {
+    position: relative;
+    border-radius: 1.25rem;
+    background: linear-gradient(180deg, var(--card-from), var(--card-to));
+    border: 1px solid var(--color-line);
+  }
+
+  .card-hover {
+    transition:
+      border-color 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .card-hover:hover {
+    border-color: var(--color-line-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 50px -24px var(--card-glow);
+  }
+
+  /* Scroll-reveal (toggled by <Reveal>) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
