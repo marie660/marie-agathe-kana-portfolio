@@ -23,11 +23,46 @@ function validate(fields: Fields, f: UiStrings["contact"]["form"]): Errors {
 }
 
 /**
- * Contact form. Messages go to this site's own endpoint (src/app/api/contact/route.ts), which
- * delivers them to my inbox. The visitor's address is the reply-to, so I can answer from Gmail.
- * If sending fails, the visitor gets ready-made Gmail / email-app links with the same message.
+ * Contact form, delivered to my inbox by FormSubmit (https://formsubmit.co). Two routes:
+ * 1. Directly from the visitor's browser. This is what works on the live site (FormSubmit refuses
+ *    requests coming from hosting servers such as Vercel). FormSubmit activates each web address
+ *    once, by email, the first time a message is sent from it.
+ * 2. If that fails, through this site's own endpoint (src/app/api/contact/route.ts). This is what
+ *    works during local development (localhost and phones on the same network).
+ * The visitor's address is the reply-to, so I can answer from Gmail.
+ * If both fail, the visitor gets ready-made Gmail / email-app links with the same message.
  */
-const ENDPOINT = "/api/contact";
+const FORMSUBMIT = `https://formsubmit.co/ajax/${profile.email}`;
+const LOCAL_ENDPOINT = "/api/contact";
+
+async function sendDirect(fields: Fields): Promise<boolean> {
+  const response = await fetch(FORMSUBMIT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      name: fields.name.trim(),
+      email: fields.email.trim(),
+      _replyto: fields.email.trim(),
+      _subject: `Portfolio: ${fields.subject.trim()}`,
+      subject: fields.subject.trim(),
+      message: fields.message.trim(),
+      _template: "table",
+      _captcha: "false",
+    }),
+  });
+  const result = (await response.json().catch(() => ({}))) as { success?: string | boolean };
+  return response.ok && String(result.success) === "true";
+}
+
+async function sendThroughSite(fields: Fields, honey: string): Promise<boolean> {
+  const response = await fetch(LOCAL_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ ...fields, _honey: honey }),
+  });
+  const result = (await response.json().catch(() => ({}))) as { ok?: boolean };
+  return response.ok && result.ok === true;
+}
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
@@ -57,20 +92,23 @@ export function ContactForm() {
     }
     if (honey) return; // spam bot filled the hidden field
     setStatus("sending");
+    let sent = false;
     try {
-      const response = await fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...fields, _honey: honey }),
-      });
-      const result = (await response.json().catch(() => ({}))) as { ok?: boolean };
-      if (response.ok && result.ok === true) {
-        setStatus("sent");
-        setFields(empty);
-      } else {
-        setStatus("failed");
-      }
+      sent = await sendDirect(fields);
     } catch {
+      sent = false;
+    }
+    if (!sent) {
+      try {
+        sent = await sendThroughSite(fields, honey);
+      } catch {
+        sent = false;
+      }
+    }
+    if (sent) {
+      setStatus("sent");
+      setFields(empty);
+    } else {
       setStatus("failed");
     }
   };

@@ -61,10 +61,17 @@ export async function POST(request: Request) {
       }),
       signal: AbortSignal.timeout(15000),
     });
-    const result = (await response.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+    const raw = await response.text();
+    let result: { success?: string | boolean; message?: string } = {};
+    try {
+      result = JSON.parse(raw);
+    } catch {
+      // Not JSON (e.g. a block page from FormSubmit's firewall).
+    }
     if (response.ok && String(result.success) === "true") return Response.json({ ok: true });
-    console.error("Contact form: FormSubmit refused the message:", result.message ?? response.status);
-    return Response.json({ ok: false, error: "delivery" }, { status: 502 });
+    const reason = result.message ?? `HTTP ${response.status}: ${raw.replace(/\s+/g, " ").slice(0, 160)}`;
+    console.error("Contact form: FormSubmit refused the message:", reason);
+    return Response.json({ ok: false, error: "delivery", reason }, { status: 502 });
   } catch (error) {
     console.error("Contact form: FormSubmit unreachable:", error);
     return Response.json({ ok: false, error: "delivery" }, { status: 502 });
