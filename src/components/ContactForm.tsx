@@ -82,6 +82,13 @@ export function ContactForm() {
     }
   };
 
+  // The button stays disabled until every field is filled in (validation still runs on submit).
+  const allFilled =
+    fields.name.trim() !== "" &&
+    fields.email.trim() !== "" &&
+    fields.subject.trim() !== "" &&
+    fields.message.trim() !== "";
+
   const fallbackBody = `${fields.message.trim()}\n\n${fields.name.trim()}\n${fields.email.trim()}`;
   const gmailHref = gmailCompose(profile.email, fields.subject.trim(), fallbackBody);
   const mailtoHref = buildMailto(profile.email, fields.subject.trim(), fallbackBody);
@@ -172,8 +179,10 @@ export function ContactForm() {
 
       <button
         type="submit"
-        disabled={status === "sending"}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full btn-shiny px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+        disabled={status === "sending" || !allFilled}
+        aria-disabled={status === "sending" || !allFilled}
+        title={allFilled ? undefined : f.fillAll}
+        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full btn-shiny px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:w-auto"
       >
         {status === "sending" ? (
           <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -182,6 +191,8 @@ export function ContactForm() {
         )}
         {status === "sending" ? f.sending : f.submit}
       </button>
+
+      {!allFilled && status !== "sent" ? <p className="mt-3 text-[13px] text-subtle">{f.fillAll}</p> : null}
 
       <div aria-live="polite">
         {status === "sent" ? (
