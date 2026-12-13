@@ -10,17 +10,17 @@ const text: Record<string, ExperienceText> = {
   "emako-tech": {
     role: "Développeuse logiciel / Développeuse web",
     type: "À distance",
-    period: "Juil. 2025 – Aujourd'hui",
+    period: "Juil. 2025 – Déc. 2026",
     location: "Cameroun",
     summary:
-      "Développement et maintenance de fonctionnalités frontend et backend d'applications web en production, au sein d'une équipe pluridisciplinaire Agile/Scrum.",
+      "J'ai développé et maintenu des fonctionnalités frontend et backend d'applications web en production, au sein d'une équipe pluridisciplinaire Agile/Scrum.",
     highlights: [
-      "Développer et maintenir des interfaces responsives avec React.js et Tailwind CSS.",
-      "Réaliser des fonctionnalités full-stack avec Next.js, Node.js/Express, MongoDB et PostgreSQL.",
-      "Intégrer les applications frontend aux services backend Spring Boot.",
-      "Mettre en place des intégrations de paiement sécurisées : Stripe, PayPal et mobile money.",
-      "Réaliser les tests fonctionnels (QA) et résoudre les problèmes techniques.",
-      "Collaborer avec les autres développeurs dans une équipe Agile/Scrum.",
+      "Développement et maintenance d'interfaces responsives avec React.js et Tailwind CSS.",
+      "Réalisation de fonctionnalités full-stack avec Next.js, Node.js/Express, MongoDB et PostgreSQL.",
+      "Intégration des applications frontend aux services backend Spring Boot.",
+      "Mise en place d'intégrations de paiement sécurisées : Stripe, PayPal et mobile money.",
+      "Tests fonctionnels (QA) et résolution des problèmes techniques.",
+      "Collaboration avec les autres développeurs dans une équipe Agile/Scrum.",
     ],
   },
   camsoft: {

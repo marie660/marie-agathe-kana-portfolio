@@ -10,19 +10,19 @@ export const profile: Profile = {
   name: "Kana Tsolefack Marie-Agathe",
   shortName: "Kana Tsolefack",
   headline:
-    "Full-Stack Developer | Software Engineer | Aspiring Data Scientist & AI Engineer | Building Practical Digital Solutions",
+    "Full-Stack Developer | Software Engineer | Aspiring AI Engineer | Currently Learning Data Science (2026)",
   tagline:
     "Software Engineering graduate (First-Class Honours) building web applications end to end: interfaces, APIs, data and CI/CD.",
   location: "Yaoundé, Cameroon",
   email: "kanaagathe7@gmail.com",
   coreStack: ["React.js", "Angular", "React Native", "Next.js", "Node.js / Express", "Spring Boot", "CI/CD"],
-  availability: "Open to remote roles, full-stack software development and paid internships",
+  availability: "Open to full-stack software development roles, on-site and remote, and to paid internships",
   about: [
     "I am a Software Engineering graduate and full-stack developer passionate about designing, developing, and integrating practical digital solutions. My experience includes frontend development, backend integration, database-driven applications, collaborative software development, and solving technical problems through structured development workflows.",
     "I enjoy working across the software development lifecycle, from understanding requirements and designing interfaces to connecting APIs, managing data, testing functionality, and improving applications based on feedback.",
     "I am particularly interested in full-stack engineering, backend development, web applications, mobile development, and building reliable systems that address real-world needs.",
     "What I enjoy most is solving problems through software. Since earning my Bachelor's degree, I analyse each situation, model the system and write the documents it needs (requirements specification, analysis and technical specification, data models and API documentation), then structure the architecture and implement the solution around users' needs.",
-    "I am also an aspiring data scientist and AI engineer. I have working knowledge of Python and the basics of R, and I am currently learning data analytics, machine learning and data science.",
+    "I am also an aspiring AI engineer. I have working knowledge of Python and the basics of R, and I am currently learning data science, data analytics and machine learning (2026).",
     "Every project here answers a concrete problem in its context. Continuous learning and building are how I spend my free time.",
   ],
   interests: [

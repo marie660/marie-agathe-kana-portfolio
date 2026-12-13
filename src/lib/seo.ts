@@ -27,6 +27,7 @@ export const keywords: Record<Locale, string[]> = {
     "TypeScript",
     "hire a developer in Africa",
     "developer portfolio",
+    "aspiring AI engineer",
     "aspiring data scientist",
     "AI engineer",
   ],
@@ -62,7 +63,7 @@ export const pages: Record<Locale, Record<string, PageSeo>> = {
     "": {
       title: "Kana Tsolefack Marie-Agathe | Full-Stack Developer & Software Engineer in Cameroon",
       description:
-        "Full-stack developer and software engineer in Yaoundé, Cameroon (First-Class Honours). I build web and mobile apps with React, Angular, React Native, Next.js, Node.js and Spring Boot. Open to remote roles.",
+        "Full-stack developer and software engineer in Yaoundé, Cameroon (First-Class Honours). I build web and mobile apps with React, Angular, React Native, Next.js, Node.js and Spring Boot. Open to on-site and remote roles.",
     },
     about: {
       title: "About",
@@ -92,14 +93,14 @@ export const pages: Record<Locale, Record<string, PageSeo>> = {
     contact: {
       title: "Contact",
       description:
-        "Contact Kana Tsolefack Marie-Agathe, full-stack developer in Cameroon, by email, WhatsApp or LinkedIn. Open to remote roles, full-stack development and paid internships.",
+        "Contact Kana Tsolefack Marie-Agathe, full-stack developer in Cameroon, by email, WhatsApp or LinkedIn. Open to full-stack development roles, on-site and remote, and to paid internships.",
     },
   },
   fr: {
     "": {
       title: "Kana Tsolefack Marie-Agathe | Développeuse Full-Stack et Ingénieure Logiciel au Cameroun",
       description:
-        "Développeuse full-stack et ingénieure logiciel à Yaoundé, Cameroun (mention Très Bien). Je conçois des applications web et mobiles avec React, Angular, React Native, Next.js, Node.js et Spring Boot. Ouverte au travail à distance.",
+        "Développeuse full-stack et ingénieure logiciel à Yaoundé, Cameroun (mention Très Bien). Je conçois des applications web et mobiles avec React, Angular, React Native, Next.js, Node.js et Spring Boot. Ouverte aux postes sur site et à distance.",
     },
     about: {
       title: "À propos",
@@ -129,7 +130,7 @@ export const pages: Record<Locale, Record<string, PageSeo>> = {
     contact: {
       title: "Contact",
       description:
-        "Contactez Kana Tsolefack Marie-Agathe, développeuse full-stack au Cameroun, par e-mail, WhatsApp ou LinkedIn. Ouverte aux postes à distance, au développement full-stack et aux stages rémunérés.",
+        "Contactez Kana Tsolefack Marie-Agathe, développeuse full-stack au Cameroun, par e-mail, WhatsApp ou LinkedIn. Ouverte aux postes de développement full-stack, sur site et à distance, ainsi qu'aux stages rémunérés.",
     },
   },
 };
