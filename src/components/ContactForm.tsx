@@ -5,6 +5,7 @@ import { CheckCircle2, Info, Loader2, Send } from "lucide-react";
 import { profile } from "@/data/profile";
 import type { UiStrings } from "@/i18n/ui";
 import { buildMailto, cn, gmailCompose } from "@/lib/utils";
+import { WhatsappIcon } from "./ui/BrandIcons";
 import { useUi } from "./UiProvider";
 
 type Fields = { name: string; email: string; subject: string; message: string };
@@ -22,15 +23,16 @@ function validate(fields: Fields, f: UiStrings["contact"]["form"]): Errors {
 }
 
 /**
- * Contact form. Messages are delivered to my inbox through FormSubmit (https://formsubmit.co),
- * a free form-to-email service (activated for kanaagathe7@gmail.com). The visitor's address is
- * the reply-to, so I can answer directly from Gmail.
- * Note: on a new web address (e.g. after deploying), FormSubmit may email an activation link once more.
+ * Contact form. Messages go to this site's own endpoint (src/app/api/contact/route.ts), which
+ * delivers them to my inbox. The visitor's address is the reply-to, so I can answer from Gmail.
  * If sending fails, the visitor gets ready-made Gmail / email-app links with the same message.
  */
-const ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`;
+const ENDPOINT = "/api/contact";
 
 type Status = "idle" | "sending" | "sent" | "failed";
+
+// My WhatsApp number in international format, digits only (+237 659 125 688).
+const WHATSAPP_NUMBER = "237659125688";
 export function ContactForm() {
   const { ui } = useUi();
   const f = ui.contact.form;
@@ -59,19 +61,10 @@ export function ContactForm() {
       const response = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: fields.name.trim(),
-          email: fields.email.trim(),
-          _replyto: fields.email.trim(),
-          _subject: `Portfolio: ${fields.subject.trim()}`,
-          subject: fields.subject.trim(),
-          message: fields.message.trim(),
-          _template: "table",
-          _captcha: "false",
-        }),
+        body: JSON.stringify({ ...fields, _honey: honey }),
       });
-      const result = (await response.json().catch(() => ({}))) as { success?: string | boolean };
-      if (response.ok && String(result.success) === "true") {
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean };
+      if (response.ok && result.ok === true) {
         setStatus("sent");
         setFields(empty);
       } else {
@@ -88,6 +81,18 @@ export function ContactForm() {
     fields.email.trim() !== "" &&
     fields.subject.trim() !== "" &&
     fields.message.trim() !== "";
+
+  // WhatsApp: opens a chat with me (app or WhatsApp Web) with the form's message ready to send.
+  const sendWhatsapp = () => {
+    const found = validate(fields, f);
+    setErrors(found);
+    if (Object.keys(found).length > 0) {
+      document.getElementById(`contact-${Object.keys(found)[0]}`)?.focus();
+      return;
+    }
+    const text = `*${fields.subject.trim()}*\n\n${fields.message.trim()}\n\n${fields.name.trim()}\n${fields.email.trim()}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  };
 
   const fallbackBody = `${fields.message.trim()}\n\n${fields.name.trim()}\n${fields.email.trim()}`;
   const gmailHref = gmailCompose(profile.email, fields.subject.trim(), fallbackBody);
@@ -177,12 +182,13 @@ export function ContactForm() {
         {f.note}
       </p>
 
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
       <button
         type="submit"
         disabled={status === "sending" || !allFilled}
         aria-disabled={status === "sending" || !allFilled}
         title={allFilled ? undefined : f.fillAll}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full btn-shiny px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full btn-shiny px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:w-auto"
       >
         {status === "sending" ? (
           <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -191,6 +197,17 @@ export function ContactForm() {
         )}
         {status === "sending" ? f.sending : f.submit}
       </button>
+      <button
+        type="button"
+        onClick={sendWhatsapp}
+        disabled={!allFilled}
+        title={allFilled ? undefined : f.fillAll}
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#1f9d55]/40 bg-[#25D366]/10 px-6 py-3.5 text-sm font-semibold text-[#146c3a] transition-all hover:-translate-y-0.5 hover:bg-[#25D366]/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 dark:text-[#5fe39a] sm:w-auto"
+      >
+        <WhatsappIcon className="size-4" />
+        {f.whatsapp}
+      </button>
+      </div>
 
       {!allFilled && status !== "sent" ? <p className="mt-3 text-[13px] text-subtle">{f.fillAll}</p> : null}
 

@@ -64,7 +64,7 @@ export function Navbar({ locale, navigation, name, shortName }: NavbarProps) {
       >
         {ui.nav.skip}
       </a>
-      <nav aria-label={ui.nav.main} className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between px-5 sm:px-8">
+      <nav aria-label={ui.nav.main} className="mx-auto flex h-[4.25rem] max-w-[1800px] items-center justify-between px-5 sm:px-8 lg:px-12 xl:px-16">
         <Link href={hrefOf("")} aria-label={name} className="group flex items-center gap-3" onClick={() => setOpen(false)}>
           <Logo className="h-10 transition-transform duration-300 group-hover:scale-105" />
           <span className="hidden whitespace-nowrap font-display text-[15px] font-bold tracking-tight text-fg sm:block">

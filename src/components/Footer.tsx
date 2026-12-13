@@ -8,7 +8,7 @@ export function Footer({ content }: { content: Content }) {
   const { navigation, profile, socialLinks, ui, locale } = content;
   return (
     <footer className="border-t border-line bg-ink-950/60">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-[1800px] flex-col gap-8 px-5 py-12 sm:px-8 lg:px-12 xl:px-16 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="flex items-center gap-3 font-display text-lg font-bold text-fg">
             <Logo className="h-9" />

@@ -13,7 +13,7 @@ export function FeaturedProjects({ content }: { content: Content }) {
   return (
     <>
       <section aria-labelledby="featured-title" className="py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1800px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-accent2">{h.featuredEyebrow}</p>
@@ -31,7 +31,7 @@ export function FeaturedProjects({ content }: { content: Content }) {
             </Link>
           </Reveal>
 
-          <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
             {projects.map((project, index) => {
               const cover = project.images[0];
               return (
@@ -73,7 +73,7 @@ export function FeaturedProjects({ content }: { content: Content }) {
       </section>
 
       <section aria-labelledby="cta-title" className="pb-20 pt-4">
-        <Reveal className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal className="mx-auto max-w-[1800px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="card relative overflow-hidden p-8 sm:p-12">
             <div aria-hidden="true" className="absolute -right-20 -top-24 size-72 rounded-full bg-accent/20 blur-3xl" />
             <div className="relative flex flex-wrap items-center justify-between gap-6">

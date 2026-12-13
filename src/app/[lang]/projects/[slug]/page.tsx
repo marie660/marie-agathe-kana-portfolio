@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   const t = content.ui.projects;
 
   return (
-    <article className="mx-auto max-w-6xl px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
+    <article className="mx-auto max-w-[1800px] px-5 pb-20 pt-28 sm:px-8 sm:pt-32 lg:px-12 xl:px-16">
       <Link
         href={`/${lang}/projects`}
         className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-accent"

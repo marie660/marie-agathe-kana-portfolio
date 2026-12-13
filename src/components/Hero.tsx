@@ -23,7 +23,7 @@ export function Hero({ content }: { content: Content }) {
         <div className="absolute -right-32 top-52 size-[28rem] rounded-full bg-accent2/10 blur-[120px]" />
       </div>
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+      <div className="mx-auto grid max-w-[1800px] grid-cols-1 items-center gap-14 px-5 sm:px-8 lg:px-12 xl:px-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div>
           {profile.availability ? (
             <p className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-accent2/25 bg-accent2/[0.07] px-4 py-1.5 text-[13px] text-accent2-soft">
@@ -36,7 +36,7 @@ export function Hero({ content }: { content: Content }) {
           ) : null}
 
           <h1
-            className="animate-fade-up mt-6 font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-tight text-fg sm:text-6xl lg:text-[4.1rem]"
+            className="animate-fade-up mt-6 font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-tight text-fg sm:text-6xl lg:text-[4.1rem] 2xl:text-[5rem]"
             style={{ animationDelay: "80ms" }}
           >
             {nameParts.slice(0, 2).join(" ")}
@@ -115,7 +115,7 @@ export function Hero({ content }: { content: Content }) {
         </div>
 
         {/* Portrait */}
-        <div className="animate-fade-up relative mx-auto w-full max-w-[22rem] lg:max-w-none" style={{ animationDelay: "200ms" }}>
+        <div className="animate-fade-up relative mx-auto w-full max-w-[22rem] lg:mr-0 lg:max-w-[34rem]" style={{ animationDelay: "200ms" }}>
           <div className="photo-frame relative rounded-[2rem] p-3 sm:p-4">
             <div className="relative overflow-hidden rounded-[1.4rem] bg-gradient-to-b from-[#f6f0e8] to-[#e8ddcf]">
               <Image
